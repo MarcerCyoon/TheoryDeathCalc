@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <link rel="stylesheet" type="text/css" href="static/style.css"/>
+        <link rel="icon" type="image/png" href="static/avant_garde.png"/>
+		<script src="static/calc.js"></script>
+        <script src="static/sorttable.js"></script>
+        
+        <!-- Bootstrap 5.3.8 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+        <title>Theory-Death of the Avant-Garde</title>
+    </head>
+    <body>
+        <div class="container-lg">
+            <h1 class="mt-4" style="color: white">Theory-Death of the Avant-Garde Calculator</h1>
+
+			<div class="custom-container">
+				<div class="stat-input mt-4 mb-3">
+					<h2 style="color: white">Attacker</h2>
+					<div class="single-stat">
+						<label>Strength</label>
+						<input type="number" min="1" max="99" value="5" id="attacker-str"/>
+					</div>
+					
+					<div class="single-stat">
+						<label>Magic</label>
+						<input type="number" min="1" max="99" value="5" id="attacker-mag"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Intelligence</label>
+						<input type="number" min="1" max="99" value="5" id="attacker-int"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Endurance</label>
+						<input type="number" min="1" max="99" value="5" id="attacker-end"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Luck</label>
+						<input type="number" min="1" max="99" value="5" id="attacker-lck"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Mod</label>
+						<select name="attack-mod" id="attack-mod" style="display: flex; margin-left: auto !important;">
+							<option value="neutral">Neutral</option>
+							<option value="tarukaja">Tarukaja</option>
+							<option value="tarunda">Tarunda</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="stat-input" style="align-items: center; margin-top: auto; gap: 10px;">
+					<div class="single-stat" style="color: white;">
+						<input type="checkbox" id="eff">Crit/Effective?</input>
+					</div>
+					<div class="single-stat">
+						<select name="skill" id="skill-select">
+						</select>
+					</div>
+					<button type="button" class="btn btn-primary" onclick="calc()">Calc</button>
+				</div>
+
+				<div class="stat-input mt-4 mb-3">
+					<h2 style="color: white">Defender</h2>
+					<div class="single-stat">
+						<label>Strength</label>
+						<input type="number" min="1" max="99" value="5" id="defender-str"/>
+					</div>
+					
+					<div class="single-stat">
+						<label>Magic</label>
+						<input type="number" min="1" max="99" value="5" id="defender-mag"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Intelligence</label>
+						<input type="number" min="1" max="99" value="5" id="defender-int"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Endurance</label>
+						<input type="number" min="1" max="99" value="5" id="defender-end"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Luck</label>
+						<input type="number" min="1" max="99" value="5" id="defender-lck"/>
+					</div>
+
+					<div class="single-stat">
+						<label>Mod</label>
+						<select name="defend-mod" id="defend-mod" style="display: flex; margin-left: auto !important;">
+							<option value="neutral">Neutral</option>
+							<option value="rakukaja">Rakukaja</option>
+							<option value="rakunda">Rakunda</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			
+			<h2 style="color: white;" class="mt-2">Damage Dealt:</h2>
+			<div class="damage" id="damage-text">
+			</div>
+
+        </div>
+    </body>
+</html>
+
+<script>
+	const skillSelect = document.getElementById('skill-select');
+
+	for (const spell of SPELLS) {
+		const option = document.createElement("option");
+		option.innerHTML = spell.name;
+		option.value = spell.name;
+		skillSelect.appendChild(option);
+	}
+
+	function calc() {
+		const attackerStr = document.getElementById('attacker-str').value;
+		const attackerMag = document.getElementById('attacker-mag').value;
+		const attackerInt = document.getElementById('attacker-int').value;
+		const attackerEnd = document.getElementById('attacker-end').value;
+		const attackerLck = document.getElementById('attacker-lck').value;
+
+		const defenderStr = document.getElementById('defender-str').value;
+		const defenderMag = document.getElementById('defender-mag').value;
+		const defenderInt = document.getElementById('defender-int').value;
+		const defenderEnd = document.getElementById('defender-end').value;
+		const defenderLck = document.getElementById('defender-lck').value;
+
+		const skill = skillSelect.value;
+
+		let multiplier = 1;
+
+		const raku = document.getElementById('defend-mod').value;
+		const taru = document.getElementById('attack-mod').value;
+
+		if (taru == "tarukaja" && raku == "neutral") {
+			multiplier *= BUFF_MULTIPLIER;
+		} else if (taru == "tarukaja" && raku == "rakunda") {
+			multiplier *= BUFF_MULTIPLIER * BUFF_MULTIPLIER;
+		} else if (taru == "tarunda" && raku == "neutral") {
+			multiplier *= NERF_MULTIPLIER;
+		} else if (taru == "tarunda" && raku == "rakukaja") {
+			multiplier *= NERF_MULTIPLIER * NERF_MULTIPLIER;
+		} else if (taru == "neutral" && raku == "rakunda") {
+			multiplier *= BUFF_MULTIPLIER;
+		} else if (taru == "neutral" && raku == "rakukaja") {
+			multiplier *= NERF_MULTIPLIER;
+		}
+
+		const effective = document.getElementById('eff').checked;
+
+		if (effective) {
+			multiplier *= 1.5;
+		}
+
+		const spell = findSpell(skill);
+
+		if (spell.element == "phys") {
+			setDamage(damageRange(attackerStr, defenderEnd, spell.multiplier * multiplier));
+		} else if (spell.element == "strat" || spell.element == "psych" || spell.element == "mentagi") {
+			setDamage(damageRange(attackerInt, defenderEnd, spell.multiplier * multiplier));
+		} else {
+			setDamage(damageRange(attackerMag, defenderEnd, spell.multiplier * multiplier));
+		}
+	}
+
+	function findSpell(skill) {
+		const res = SPELLS.filter((spell) => spell.name == skill);
+		return res[0];
+	}
+
+	function setDamage(damageRange) {
+		const damageText = document.getElementById('damage-text');
+		damageText.innerHTML = `${damageRange[0]} - ${damageRange[1]}`;
+	}
+</script>
