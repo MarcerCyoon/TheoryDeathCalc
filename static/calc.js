@@ -7,7 +7,7 @@ const SPELLS = [
     { name: "Strago", element: "strat", multiplier: 1 },
     { name: "Psi", element: "psych", multiplier: 1 },
     { name: "Menf", element: "mentagi", multiplier: 1 },
-    { name: "Lucky Punch", element: "phys", multiplier: 0.7 },
+    { name: "Lucky Punch", element: "phys", multiplier: 0.8 },
     { name: "Assault Dive", element: "phys", multiplier: 1.5 },
     { name: "Rising Slash", element: "phys", multiplier: 0.5 }
 ]
