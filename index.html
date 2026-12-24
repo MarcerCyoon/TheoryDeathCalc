@@ -122,17 +122,17 @@
 	}
 
 	function calc() {
-		const attackerStr = document.getElementById('attacker-str').value;
-		const attackerMag = document.getElementById('attacker-mag').value;
-		const attackerInt = document.getElementById('attacker-int').value;
-		const attackerEnd = document.getElementById('attacker-end').value;
-		const attackerLck = document.getElementById('attacker-lck').value;
+		const attackerStr = parseInt(document.getElementById('attacker-str').value);
+		const attackerMag = parseInt(document.getElementById('attacker-mag').value);
+		const attackerInt = parseInt(document.getElementById('attacker-int').value);
+		const attackerEnd = parseInt(document.getElementById('attacker-end').value);
+		const attackerLck = parseInt(document.getElementById('attacker-lck').value);
 
-		const defenderStr = document.getElementById('defender-str').value;
-		const defenderMag = document.getElementById('defender-mag').value;
-		const defenderInt = document.getElementById('defender-int').value;
-		const defenderEnd = document.getElementById('defender-end').value;
-		const defenderLck = document.getElementById('defender-lck').value;
+		const defenderStr = parseInt(document.getElementById('defender-str').value);
+		const defenderMag = parseInt(document.getElementById('defender-mag').value);
+		const defenderInt = parseInt(document.getElementById('defender-int').value);
+		const defenderEnd = parseInt(document.getElementById('defender-end').value);
+		const defenderLck = parseInt(document.getElementById('defender-lck').value);
 
 		const skill = skillSelect.value;
 
@@ -163,7 +163,13 @@
 
 		const spell = findSpell(skill);
 
-		if (spell.element == "phys") {
+		if (spell.name == "Inferno") {
+			setDamage(damageRange(attackerStr + attackerMag, defenderEnd, spell.multiplier * multiplier));
+		} else if (spell.name == "Rising Slash") {
+			setMultiDamage(damageRange(attackerStr, defenderEnd, spell.multiplier * multiplier), 5);
+		} else if (spell.name == "Hassou Tobi") {
+			setMultiDamage(damageRange(attackerStr, defenderEnd, spell.multiplier * multiplier), 9);
+		} else if (spell.element == "phys") {
 			setDamage(damageRange(attackerStr, defenderEnd, spell.multiplier * multiplier));
 		} else if (spell.element == "strat" || spell.element == "psych" || spell.element == "mentagi") {
 			setDamage(damageRange(attackerInt, defenderEnd, spell.multiplier * multiplier));
@@ -175,6 +181,12 @@
 	function findSpell(skill) {
 		const res = SPELLS.filter((spell) => spell.name == skill);
 		return res[0];
+	}
+
+	function setMultiDamage(damageRange, amount) {
+		const damageText = document.getElementById('damage-text');
+		damageText.innerHTML = `1 Hit: ${damageRange[0]} - ${damageRange[1]}<br>`;
+		damageText.innerHTML += `${amount} Hits: ${damageRange[0] * amount} - ${damageRange[1] * amount}\n`;
 	}
 
 	function setDamage(damageRange) {

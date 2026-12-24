@@ -9,7 +9,9 @@ const SPELLS = [
     { name: "Menf", element: "mentagi", multiplier: 1 },
     { name: "Lucky Punch", element: "phys", multiplier: 0.8 },
     { name: "Assault Dive", element: "phys", multiplier: 1.5 },
-    { name: "Rising Slash", element: "phys", multiplier: 0.5 }
+    { name: "Rising Slash", element: "phys", multiplier: 0.5 },
+    { name: "Hassou Tobi", element: "phys", multiplier: 0.5 },
+    { name: "Inferno", element: "fire", multiplier: 1.2 }
 ]
 
 const getRandomFloat = () => {
@@ -41,5 +43,5 @@ const effectiveDamage = (attack, defense, multiplier) => {
     return Math.ceil(calcDamage(attack, defense, multiplier) * 1.5);
 }
 
-const BUFF_MULTIPLIER = 1.2;
+const BUFF_MULTIPLIER = 1.3;
 const NERF_MULTIPLIER = 0.8;
